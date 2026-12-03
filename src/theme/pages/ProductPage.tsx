@@ -1,4 +1,4 @@
-import { Breadcrumbs, LegalNotices, Link, Price, useProduct, useStorefront } from '@dripfunnel/storefront-core/theme'
+import { Breadcrumbs, LegalNotices, Link, Price, SizeChart, useProduct, useStorefront } from '@dripfunnel/storefront-core/theme'
 import { BuyButtons } from '../components/interactive/BuyButtons'
 import { Gallery } from '../components/interactive/Gallery'
 import { Options } from '../components/interactive/Options'
@@ -29,9 +29,15 @@ export const ProductPage = () => {
             </Notice>
           ) : (
             <div className={styles.product} aria-busy="true">
-              <div className={styles.noPicture} />
+              <div className={styles.loadingPicture} />
               <div className={styles.info}>
-                <h1 className={styles.loadingTitle}>{t('shop.product.loading')}</h1>
+                <h1 className={shop.srOnly}>{t('shop.product.loading')}</h1>
+                <span className={shop.skeletonTitle} />
+                <span className={shop.skeletonShort} />
+                <span className={shop.skeletonButton} />
+                <span className={shop.skeletonText} />
+                <span className={shop.skeletonText} />
+                <span className={shop.skeletonText} />
               </div>
             </div>
           )}
@@ -57,9 +63,12 @@ export const ProductPage = () => {
               </p>
             ) : null}
             <Options page={page} />
-            <p className={styles.stock} role="status">
-              {firstMissing ? t('shop.product.choose', { option: firstMissing.name }) : page.stock?.inStock ? t('shop.product.inStock') : t('shop.product.outOfStock')}
-            </p>
+            <SizeChart chart={product.sizeChart} className={styles.sizeLink} />
+            {firstMissing || typeof page.stock?.available === 'number' ? (
+              <p className={styles.stock} role="status">
+                {firstMissing ? t('shop.product.choose', { option: firstMissing.name }) : page.stock?.inStock ? t('shop.product.inStock') : t('shop.product.outOfStock')}
+              </p>
+            ) : null}
             <BuyButtons page={page} />
             {product.highlights.length ? (
               <ul className={styles.highlights}>

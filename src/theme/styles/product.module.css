@@ -31,6 +31,23 @@
   background: var(--picture-alt);
 }
 
+.loadingPicture {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  background: var(--soft);
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background: linear-gradient(90deg, var(--soft) 40%, var(--bg) 50%, var(--soft) 60%) 150% 0 / 200% 100% var(--soft);
+  }
+  40%,
+  100% {
+    background: linear-gradient(90deg, var(--soft) 40%, var(--bg) 50%, var(--soft) 60%) -50% 0 / 200% 100% var(--soft);
+  }
+}
+
 .thumbs {
   display: flex;
   flex-wrap: wrap;
@@ -87,8 +104,7 @@
   font-weight: 600;
 }
 
-.title,
-.loadingTitle {
+.title {
   margin: 0;
   font-family: var(--heading-font);
   font-size: 28px;
@@ -97,11 +113,6 @@
   line-height: 1.15;
   overflow-wrap: anywhere;
   text-transform: var(--heading-case);
-}
-
-.loadingTitle {
-  color: var(--muted);
-  font-size: 20px;
 }
 
 .price {
@@ -188,9 +199,27 @@
   text-decoration: line-through;
 }
 
+.sizeLink {
+  align-self: flex-start;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sizeLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .stock {
-  margin: 0;
   color: var(--ink-soft);
+  margin: 0;
   font-size: 14px;
   font-weight: 500;
 }
